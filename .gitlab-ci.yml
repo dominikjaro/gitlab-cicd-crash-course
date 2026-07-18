@@ -1,6 +1,6 @@
 run_tests:
   image: python:3.14-slim-bookworm
   before_script:
-    - apt-get update && apt-get install -y make
+    - apt-get update && apt-get install -y make gcc python3-dev
   script:
     - make test
