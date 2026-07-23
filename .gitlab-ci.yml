@@ -2,7 +2,12 @@ variables:
     IMAGE_NAME: dominikjaro/demo-app
     IMAGE_TAG: python-app-1.0
 
+stages:
+  - test
+  - build
+
 run_tests:
+  stage: test
   image: python:3.14-slim-bookworm
   before_script:
     - apt-get update && apt-get install -y make gcc python3-dev
@@ -10,6 +15,7 @@ run_tests:
     - make test
 
 build_image:
+  stage: build
   image: docker:29.6.2
   services:
     - docker:29.6.2-dind
